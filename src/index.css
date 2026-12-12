@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #2e2e2e;
+  background: #f7f7f7;
+  border-color: #7c7c7c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+.matrix-bracket { position: relative; display: inline-flex; align-items: center; padding: 0 10px; }
+.matrix-bracket::before, .matrix-bracket::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 8px; border: 2px solid #94a3b8;
+}
+.matrix-bracket::before { left: 0; border-right: 0; border-radius: 4px 0 0 4px; }
+.matrix-bracket::after { right: 0; border-left: 0; border-radius: 0 4px 4px 0; }
+canvas { image-rendering: pixelated; }
