@@ -366,8 +366,8 @@ function MatrixSummary({ matrix, estimatedDamage }: { matrix: ReturnType<typeof 
         <div className="font-mono mb-1 flex gap-6 pl-16 text-slate-400"><span>Api</span><span>Air</span><span className='text-amber-600'>es</span></div>
         <div className="matrix-bracket font-mono">
           <div className="grid grid-cols-3 gap-x-5 gap-y-2 text-right font-bold text-sky-400">
-            <div className="flex flex-col gap-2 text-right font-bold text-slate-400">{Array.from({length:3}).map((value, i) => <div key={i} className="h-6">0x</div>)}</div>
-            <div className="flex flex-col gap-2 text-right font-bold text-slate-400">{Array.from({ length: 3 }).map((value, i) => <div key={i} className="h-6">0x</div>)}</div>
+            <div className="flex flex-col gap-2 text-right font-bold text-slate-400">{Array.from({length:3}).map((_, i) => <div key={i} className="h-6">0x</div>)}</div>
+            <div className="flex flex-col gap-2 text-right font-bold text-slate-400">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-6">0x</div>)}</div>
             <div className="flex flex-col gap-2 text-right font-bold text-amber-600">{matrix.vectorB.map((value, i) => <div key={i} className="h-6">{value.toFixed(1)}x</div>)}</div></div>
           </div>
       </div>
