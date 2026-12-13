@@ -8,10 +8,31 @@ import { Arw, Matrix, Sym, Vector } from "./components/Matrix";
 
 function App() {
   const [currentPage, setCurrentPage] = useState(0);
+  const members = ["Hafidz Rizal Al-Fadlil", "Todo"];
   const pages = [
     <TitleSlide
       title="implementasi aljabar linear dalam informatika"
-      description="Penerapan Aljabar Linear dan informatika dalam kasus nyata "
+      description={
+        <>
+          <h1>Konsep Vektor dalam mobil otonom dan kalkulasi multidimensi dalam video game menggunakan operasi matriks
+          </h1>
+          <p className="text-lg mt-20">oleh :</p>
+          <h1 className="text-3xl text-pink-400 font-semibold font-mono my-4">
+            [{" "}
+            {members.map((m) => (
+              <span className="text-white">
+                <span className="text-orange-300">"{m}"</span>,{" "}
+              </span>
+            ))}{" "}
+            ]
+          </h1>
+        </>
+      }
+    />,
+    <TitleSlide
+      invert
+      title="Kata Pengantar"
+      description="Di balik setiap tampilan visual, sistem navigasi otomatis, hingga kalkulasi pertarungan dalam game, komputer tidak memahami objek secara fisik, melainkan mengolahnya sebagai kumpulan angka dalam bentuk vektor dan matriks. Presentasi ini membahas bagaimana konsep dasar aljabar linear diterapkan secara nyata dalam logika pemrograman perangkat lunak"
     />,
     <TitleSlide
       number={"01"}
@@ -180,10 +201,10 @@ function App() {
                 </h2>
                 <p className="text-base md:text-lg text-slate-600 leading-relaxed">
                   Setiap karakter dan item (seperti pedang atau armor) memiliki
-                  sekumpulan atribut numerik yang dapat direpresentasikan sebagai
-                  matriks kolom (vektor). Saat karakter mengenakan equipment,
-                  sistem cukup melakukan{" "}
-                  <span className="font-medium text-slate-800">
+                  sekumpulan atribut numerik yang dapat direpresentasikan
+                  sebagai matriks kolom (vektor). Saat karakter mengenakan
+                  equipment, sistem cukup melakukan{" "}
+                  <span className="font-bold border-b border-sky-400 text-slate-800">
                     penjumlahan matriks
                   </span>{" "}
                   untuk menghitung total stat baru secara serentak untuk seluruh
@@ -225,15 +246,15 @@ function App() {
                 <p className="text-base md:text-lg text-slate-600 leading-relaxed">
                   Hubungan kelemahan dan keunggulan antarkelas atau elemen
                   (seperti sistem gunting-batu-kertas) disimpan dalam bentuk{" "}
-                  <span className="font-medium text-slate-800">
+                  <span className="font-bold border-b border-sky-400 text-slate-800">
                     matriks pengali (<em>damage multiplier matrix</em>)
                   </span>
-                  . Setiap baris mewakili tipe pertahanan target dan setiap kolom
-                  mewakili tipe serangan—nilai <code>2</code> berarti sangat
-                  efektif, <code>1</code> netral, dan <code>0.5</code> kurang
-                  efektif. Dengan memilih baris atau mengalikan vektor status
-                  pertahanan target, game langsung memperoleh pengali damage yang
-                  tepat.
+                  . Setiap baris mewakili tipe pertahanan target dan setiap
+                  kolom mewakili tipe serangan,nilai <code>2</code> berarti
+                  sangat efektif, <code>1</code> netral, dan <code>0.5</code>{" "}
+                  kurang efektif. Dengan memilih baris atau mengalikan vektor
+                  status pertahanan target, game langsung memperoleh pengali
+                  damage yang tepat.
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-6 items-center rounded-xl bg-slate-50 border border-slate-100 p-4">
@@ -268,21 +289,21 @@ function App() {
                   </div>
                   <div className="max-w-xs border-s-2 border-slate-300 ps-3 text-sm md:text-base text-slate-600">
                     Misalnya, jika karakter memiliki atribut pertahanan{" "}
-                    <b className="text-slate-900">swordsman</b> (baris pertama),
+                    <b className="text-slate-900">swordsman</b> (kolom pertama),
                     maka pengali damage-nya menjadi:
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
                     <Matrix
                       values={[
-                        [1, 2, 0.5],
-                        [0, 0, 0],
-                        [0, 0, 0],
+                        [1, 0, 0],
+                        [2, 0, 0],
+                        [0.5, 0, 0],
                       ]}
                     />
                     <span className="text-sm font-medium text-slate-500">
                       atau
                     </span>
-                    <Matrix values={[[1, 2, 0.5]]} />
+                    <Matrix values={[[1], [2], [0.5]]} />
                   </div>
                 </div>
               </div>
@@ -291,10 +312,32 @@ function App() {
         </div>
       }
     />,
+    <Slide title="Simulasi RPG Boss Raid" content={<RpgSimulation />} />,
     <Slide
-      title="Simulasi RPG Boss Raid"
-      content={<RpgSimulation />}
+      title="Kesimpulan"
+      content={
+        <>
+          <ul className="list-disc list-inside text-3xl space-y-8 py-8">
+            <li>
+              Aljabar linear berfungsi sebagai bahasa utama komputer untuk
+              memodelkan ruang, arah, dan perhitungan data multidimensi secara
+              efisien.
+            </li>
+            <li>
+              Operasi vektor memungkinkan sistem navigasi mengukur jarak,
+              memprediksi lintasan, dan mengambil keputusan penghindaran
+              tabrakan secara real-time.
+            </li>
+            <li>
+              Operasi matriks menyederhanakan kalkulasi kompleks seperti sistem
+              damage dan efek buff pada game RPG dalam satu kali proses
+              komputasi tanpa percabangan kode yang rumit.
+            </li>
+          </ul>
+        </>
+      }
     />,
+    <TitleSlide title="Terima Kasih"/>
   ];
   return (
     <div className="min-h-dvh flex flex-col relative">
@@ -304,18 +347,17 @@ function App() {
           <button
             onClick={() => setCurrentPage(currentPage - 1)}
             disabled={currentPage < 1}
-            className="bg-slate-800 disabled:bg-neutral-500 text-white hover:bg-slate-900 border grid place-content-center rounded-xl p-4"
+            className="bg-slate-800 disabled:bg-neutral-500 text-white hover:bg-slate-900 border border-slate-600 grid place-content-center rounded-xl p-4"
           >
             <ArrowBigLeft />
           </button>
-          <button className="cursor-default bg-slate-800 text-white border grid place-content-center rounded-xl p-4">
-            {" "}
-            halaman {currentPage + 1}/{pages.length}
+          <button className="cursor-default bg-slate-800 text-white border border-slate-600 grid place-content-center rounded-xl p-4">
+            {currentPage + 1} / {pages.length}
           </button>
           <button
             onClick={() => setCurrentPage(currentPage + 1)}
             disabled={currentPage >= pages.length - 1}
-            className="bg-slate-800 disabled:bg-neutral-500 text-white hover:bg-slate-900 border grid place-content-center rounded-xl p-4"
+            className="bg-slate-800 disabled:bg-neutral-500 text-white hover:bg-slate-900 border border-slate-600 grid place-content-center rounded-xl p-4"
           >
             <ArrowBigRight />
           </button>
