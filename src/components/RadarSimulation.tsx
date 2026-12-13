@@ -217,7 +217,7 @@ export function RadarSimulation() {
       : ['AMAN', 'bg-emerald-500/20 text-emerald-500 border-emerald-500/30']
 
   return (
-      <section className='min-h-dvh'>
+      <section className='min-h-dvh max-w-5xl mx-auto'>
         <div className="flex w-full">
           <div className='w-1/2 relative flex flex-col'>
             <div className="grid grid-cols-3 gap-3 text-center mb-4 font-mono">
@@ -252,12 +252,12 @@ export function RadarSimulation() {
               </div>
             </div>
           </div>
-          <div className='space-y-8 p-8 grow flex flex-col justify-center'>
+          <div className='space-y-8  p-8 grow flex flex-col justify-center'>
             <button onClick={togglePause} className={` ${button}`}>
               {frameState.paused ? '▶ Lanjut' : '⏸ Jeda'}
             </button>
             <div className='space-y-4 '>
-              <h1 className='font-bold text-2xl'>Sistem Penghindar Otomatis</h1>
+              <h1 className='font-bold text-xl'>Sistem Penghindar Otomatis</h1>
               <div className="flex items-center gap-2">
                 <input type="checkbox" className='size-6' checked={autoEvade} onChange={event => setAutoEvade(event.target.checked)} />
                 <span className='text-lg'>aktifkan sistem</span>
@@ -268,9 +268,9 @@ export function RadarSimulation() {
               </div>)}
               <hr />
               <div className='space-y-4 w-full'>
-                <VectorCard label="Mobil (P_player)" color="text-sky-400" values={[telemetry.playerX, telemetry.playerY]} />
-                <VectorCard label="Mobil Lain di Lajur Sama (P_target)" color="text-amber-400" values={[telemetry.targetX ?? '-', telemetry.targetY ?? '-']} />
-                <VectorCard label="Selisih (D = P_t - P_p)" color="text-rose-400" values={[telemetry.dx, telemetry.dy]} />
+                <VectorCard label="Mobil (P_vehicle)" color="text-sky-400" values={[telemetry.playerX, telemetry.playerY]} />
+                <VectorCard label="Mobil Lain di Lajur Sama (P_object)" color="text-amber-400" values={[telemetry.targetX ?? '-', telemetry.targetY ?? '-']} />
+                <VectorCard label="Selisih (D = P_v - P_o)" color="text-rose-400" values={[telemetry.dx, telemetry.dy]} />
               </div>
             </div>
           </div>

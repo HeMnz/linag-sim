@@ -302,7 +302,7 @@ export function RpgSimulation() {
 
   const estimatedDamage = matrix.totalDps * RAID_DURATION
 
-  return <section className="flex flex-col gap-6 min-h-dvh">
+  return <section className="flex flex-col gap-6 min-h-dvh  max-w-5xl mx-auto">
     <section className={cardPanel} >
       {!view.running ? (<><h3 className="text-2xl my-4">Detail Boss</h3>
         <div className='flex gap-4 items-center'>
